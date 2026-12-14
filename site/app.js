@@ -9,7 +9,7 @@ const node = (tag, className, text) => { const element = document.createElement(
 const today = dayInBudapest();
 const queryDay = new URL(location.href).searchParams.get("date");
 let days = [queryDay && validDay(queryDay) ? queryDay : today];
-let mode = "day", category = "", visibleLimit = 60, generation = 0, controller = null;
+let mode = "day", categories = new Set(), visibleLimit = 60, generation = 0, controller = null;
 let states = new Map(), filteredEvents = [], renderedEvents = [];
 const icons = ["♫", "◈", "▷", "♡", "♧", "⚑", "▧", "✧", "◎", "⋯"];
 const dateFormat = new Intl.DateTimeFormat("hu-HU", { timeZone: TIMEZONE, month: "long", day: "numeric", weekday: "long" });
@@ -28,7 +28,7 @@ function reportStorage(message) {
   $("#storage-notice").textContent = message;
 }
 function filters() {
-  return { category, day: days[0], keyword: $("#keyword").value.trim(), price: $("#price").value, time: $("#time").value, environment: $("#environment").value, family: $("#family").checked };
+  return { categories, day: days[0], keyword: $("#keyword").value.trim(), price: $("#price").value, time: $("#time").value, environment: $("#environment").value, family: $("#family").checked };
 }
 function eventTime(event) {
   if (event.startDate < days[0]) return "Többnapos program";
@@ -217,8 +217,20 @@ CATEGORIES.forEach((name, index) => {
 });
 $("#categories").addEventListener("click", event => {
   const button = event.target.closest("button[data-category]"); if (!button) return;
-  category = button.dataset.category; visibleLimit = 60;
-  for (const item of $("#categories").querySelectorAll("button")) item.setAttribute("aria-pressed", String(item === button));
+  const cat = button.dataset.category;
+  if (!cat) {
+    categories.clear();
+    for (const item of $("#categories").querySelectorAll("button")) item.setAttribute("aria-pressed", String(item === button));
+  } else {
+    if (categories.has(cat)) {
+      categories.delete(cat);
+    } else {
+      categories.add(cat);
+    }
+    button.setAttribute("aria-pressed", String(categories.has(cat)));
+    $("#categories").querySelector("button:first-child").setAttribute("aria-pressed", String(categories.size === 0));
+  }
+  visibleLimit = 60;
   render();
 });
 for (const button of document.querySelectorAll("[data-date]")) button.addEventListener("click", () => {
@@ -235,7 +247,7 @@ $("#refresh").addEventListener("click", () => void load(true));
 $("#filters").addEventListener("submit", event => event.preventDefault());
 $("#filters").addEventListener("input", () => { visibleLimit = 60; scheduleRender(); });
 $("#filters").addEventListener("reset", () => {
-  category = ""; visibleLimit = 60;
+  categories.clear(); visibleLimit = 60;
   for (const button of $("#categories").querySelectorAll("button")) button.setAttribute("aria-pressed", String(!button.dataset.category));
   setTimeout(render, 0);
 });

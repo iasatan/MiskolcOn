@@ -161,7 +161,7 @@ export function deduplicate(events) {
   return result.sort(compareEvents);
 }
 export function matchesFilters(event, filters) {
-  if (filters.category && event.category !== filters.category) return false;
+  if (filters.categories && filters.categories.size > 0 && !filters.categories.has(event.category)) return false;
   if (filters.price === "free" && event.isFree !== true) return false;
   if (filters.price === "paid" && event.isFree !== false) return false;
   if (filters.environment && event.environment !== filters.environment) return false;
