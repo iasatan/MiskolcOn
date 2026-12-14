@@ -1,0 +1,31 @@
+name = "miskolc-programok-proxy"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# Replace with your GitHub Pages ORIGIN (no repository path, no trailing slash).
+FRONTEND_ORIGIN = "https://YOUR-USERNAME.github.io"
+
+[[ratelimits]]
+name = "CLIENT_RATE"
+namespace_id = "1001"
+simple = { limit = 120, period = 60 }
+
+[[ratelimits]]
+name = "SOURCE_RATE"
+namespace_id = "1002"
+simple = { limit = 60, period = 60 }
+
+[env.local.vars]
+FRONTEND_ORIGIN = "http://127.0.0.1:4173"
+
+[[env.local.ratelimits]]
+name = "CLIENT_RATE"
+namespace_id = "1003"
+simple = { limit = 120, period = 60 }
+
+[[env.local.ratelimits]]
+name = "SOURCE_RATE"
+namespace_id = "1004"
+simple = { limit = 60, period = 60 }

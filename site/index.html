@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="Találj valódi miskolci programokat dátum szerint. Koncertek, színház, mozi és közösségi élmények nyilvános forrásokból, egy helyen.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://*.workers.dev http://127.0.0.1:8787; img-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+  <title>Miskolc Programok · Minden program egy helyen</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#programok">Ugrás a programokhoz</a>
+  <header class="header">
+    <a class="brand" href="./" aria-label="Miskolc Programok kezdőlap">
+      <img src="./assets/mark.svg" width="42" height="42" alt="">
+      <span>Miskolc<span class="brand-light"> Programok</span><small>Minden program egy helyen</small></span>
+    </a>
+    <a class="source-nav" href="#forrasok">Honnan érkeznek a programok? <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> A VÁROSOD. A TE PROGRAMOD.</p>
+        <h1 id="hero-title">Miskolc ma is<br><em>tele van élménnyel.</em></h1>
+        <p>Egy jó koncert? Színház? Egy közös délután?<br class="desktop-break"> Válassz napot, mi összegyűjtjük a lehetőségeket.</p>
+        <span class="hero-note">Valódi programok · Nyilvános források · Neked válogatva</span>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 540 300" fill="none">
+          <circle cx="387" cy="85" r="50" fill="#f7d69a"/>
+          <path d="M15 240C92 194 126 214 196 176S330 159 396 186S478 211 531 171V300H15Z" fill="#d9e6d4"/>
+          <path d="M15 269C110 226 192 253 273 216S433 216 540 248V300H15Z" fill="#b5cbb1"/>
+          <path d="M67 268V224H110V268M114 268V207H157V268M163 268V216H212V268" fill="#fffaf0" stroke="#48705b" stroke-width="3"/>
+          <path d="M62 224L88 203L114 224M109 207L136 182L162 207M157 216L187 191L218 216" fill="#d5996c" stroke="#48705b" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M78 239H87V251H78ZM95 239H104V251H95ZM125 223H136V237H125ZM144 223H151V237H144ZM177 232H187V245H177ZM198 232H207V245H198Z" fill="#e6bc84"/>
+          <path d="M224 268V219H284V268H224ZM233 219V200H275V219M248 200V164H261V200M253 164V133" fill="#f8f5e8" stroke="#48705b" stroke-width="3"/>
+          <path d="M239 235H248V251H239ZM261 235H270V251H261Z" fill="#48705b"/>
+          <path d="M330 239V151H343V239M309 150H365L371 159H303L309 150ZM316 128H358V150H316ZM337 128V87M337 87V66" fill="#fffaf0" stroke="#48705b" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M303 239H375M312 254H367M292 269H387" stroke="#48705b" stroke-width="4" stroke-linecap="round"/>
+          <path d="M414 258V203H482V258M408 203L447 180L489 203M425 220H434V234M451 220H460V234M472 220V234" fill="#fffaf0" stroke="#48705b" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M32 274H512" stroke="#48705b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M390 270V243M385 237C381 221 402 221 398 237C410 249 377 250 385 237ZM497 275V243M490 234C483 212 510 212 505 234C519 250 478 252 490 234Z" fill="#6c9272"/>
+          <path d="M167 96Q176 86 185 96M188 96Q197 86 206 96M431 126Q438 119 445 126M448 126Q455 119 462 126" stroke="#6c9272" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="art-label"><span aria-hidden="true">⌖</span> Miskolc, a Bükk városa</span>
+      </div>
+    </section>
+
+    <section class="planner" aria-label="Dátum és szűrők">
+      <div class="planner-top">
+        <div><p class="eyebrow">MIKOR INDULUNK?</p><h2>Találd meg a következő élményt</h2></div>
+        <span class="timezone">Miskolci helyi idő · Europe/Budapest</span>
+      </div>
+      <div class="date-row">
+        <div class="quick-dates" role="group" aria-label="Gyors dátumválasztás">
+          <button type="button" data-date="today" aria-pressed="true">Ma</button>
+          <button type="button" data-date="tomorrow" aria-pressed="false">Holnap</button>
+          <button type="button" data-date="weekend" aria-pressed="false">Hétvége</button>
+        </div>
+        <div class="calendar-controls">
+          <button type="button" class="arrow" id="previous" aria-label="Előző nap">‹</button>
+          <label class="date-input"><span class="sr-only">Programok dátuma</span><input id="date" type="date" min="2000-01-01" max="2100-12-31" required></label>
+          <button type="button" class="arrow" id="next" aria-label="Következő nap">›</button>
+        </div>
+      </div>
+      <div id="categories" class="categories" role="group" aria-label="Programkategóriák"></div>
+      <form id="filters" class="filters" role="search" aria-label="Programok szűrése">
+        <label class="search-field"><span aria-hidden="true">⌕</span><span class="sr-only">Keresés a programokban</span><input type="search" id="keyword" placeholder="Program, helyszín, kulcsszó…" autocomplete="off"></label>
+        <label class="filter-field"><span>Ár</span><select id="price"><option value="">Minden ár</option><option value="free">Ingyenes</option><option value="paid">Fizetős</option></select></label>
+        <label class="filter-field"><span>Napszak</span><select id="time"><option value="">Bármikor</option><option value="morning">Délelőtt · 0–12</option><option value="afternoon">Délután · 12–18</option><option value="evening">Este · 18–24</option></select></label>
+        <details class="extra-filters"><summary>További szűrők <span aria-hidden="true">+</span></summary><div class="extra-panel">
+          <label class="filter-field"><span>Helyszín jellege</span><select id="environment"><option value="">Mindegy</option><option value="indoor">Beltéri, ha igazolt</option><option value="outdoor">Szabadtéri, ha igazolt</option></select></label>
+          <label class="checkbox"><input type="checkbox" id="family"> Igazoltan családbarát</label>
+          <p>Az ismeretlen adatú programok ezeknél a szűrőknél nem jelennek meg.</p>
+        </div></details>
+        <button type="reset" class="reset">Törlés</button>
+      </form>
+    </section>
+
+    <section class="results" id="programok" aria-labelledby="results-title">
+      <div class="results-top"><div><p class="eyebrow" id="selected-date"></p><h2 id="results-title">Felfedezett programok <span id="count">0</span></h2></div><button id="refresh" type="button" class="refresh"><span aria-hidden="true">↻</span> Újraellenőrzés</button></div>
+      <div id="configuration" class="notice" hidden></div>
+      <div id="storage-notice" class="notice" hidden role="status"></div>
+      <div class="collection-status">
+        <div class="status-line"><span id="progress-message" role="status" aria-live="polite">A források előkészítése…</span><a href="#forrasok">Források állapota ↓</a></div>
+        <progress id="progress" max="8" value="0" aria-label="Források feldolgozása"></progress>
+        <p id="freshness"></p>
+      </div>
+      <p id="filter-count" class="muted"></p>
+      <div id="events" class="event-grid"></div>
+      <div id="empty" class="empty" hidden><span aria-hidden="true">⌕</span><h3 id="empty-title"></h3><p id="empty-message"></p></div>
+      <button type="button" id="show-more" class="show-more" hidden>További programok</button>
+      <p class="disclaimer">A lista nyilvános forrásokból készül, és nem tartalmaz minden miskolci eseményt. A többnapos időszak nem jelent folyamatos nyitvatartást. Indulás előtt ellenőrizd a szervező oldalát.</p>
+    </section>
+
+    <section class="sources-section" id="forrasok" aria-labelledby="sources-title">
+      <div class="sources-heading"><div><p class="eyebrow">ÁTLÁTHATÓAN, FORRÁSRÓL FORRÁSRA</p><h2 id="sources-title">Így áll össze a programod</h2></div><span class="source-pill">Nincs kitalált program</span></div>
+      <p class="muted">A forrásokat egymástól függetlenül ellenőrizzük. Egy hiba nem állítja le a keresést. A sikeres ellenőrzés csak az adott forrás közzétett időtartományára vonatkozik.</p>
+      <ul id="source-list" class="source-list"></ul>
+      <details class="limitations"><summary>További helyszínek és a gyűjtés korlátai</summary><ul id="limitations"></ul></details>
+    </section>
+  </main>
+  <footer><a class="footer-brand" href="./">Miskolc Programok<span>Minden program egy helyen.</span></a><p>Független programgyűjtő. Nem hivatalos városi szolgáltatás.<br>Az információkért és a jegyekért mindig az eredeti forrás az irányadó.</p><a href="#hero-title">Vissza az elejére ↑</a></footer>
+  <dialog id="details" aria-labelledby="detail-title"><div class="dialog-top"><p class="eyebrow">PROGRAM RÉSZLETEI</p><button type="button" id="close-details" aria-label="Részletek bezárása">×</button></div><div id="detail-content"></div></dialog>
+  <noscript><p class="notice">A valós idejű programgyűjtéshez JavaScript szükséges. A források nyilvános naptárait közvetlenül is felkeresheted.</p></noscript>
+</body>
+</html>

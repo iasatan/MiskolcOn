@@ -1,0 +1,15 @@
+{
+  "name": "miskolc-programok",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "serve": "node tools/serve.js",
+    "worker:dev": "wrangler dev --config worker/wrangler.toml --env local",
+    "worker:deploy": "wrangler deploy --config worker/wrangler.toml",
+    "worker:check": "wrangler deploy --dry-run --config worker/wrangler.toml"
+  },
+  "devDependencies": {
+    "wrangler": "^4.56.0"
+  }
+}
