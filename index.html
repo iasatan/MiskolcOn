@@ -2,14 +2,21 @@
 <html lang="hu">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f7f2">
   <meta name="description" content="Találj valódi miskolci programokat dátum szerint. Koncertek, színház, mozi és közösségi élmények nyilvános forrásokból, egy helyen.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://*.workers.dev http://127.0.0.1:8787; img-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
   <title>MiskolcON · Minden program egy helyen</title>
   <link rel="icon" href="./site/assets/mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./site/assets/icon-180.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="MiskolcON">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="stylesheet" href="./site/styles.css">
   <script type="module" src="./site/app.js"></script>
+  <script type="module" src="./site/pwa.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#programok">Ugrás a programokhoz</a>
