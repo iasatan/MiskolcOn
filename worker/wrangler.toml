@@ -4,8 +4,8 @@ compatibility_date = "2026-12-01"
 workers_dev = true
 
 [vars]
-# Replace with your GitHub Pages ORIGIN (no repository path, no trailing slash).
-FRONTEND_ORIGIN = "https://YOUR-USERNAME.github.io"
+# GitHub Pages origin only; the repository path is not part of the Origin header.
+FRONTEND_ORIGIN = "https://iasatan.github.io"
 
 [[ratelimits]]
 name = "CLIENT_RATE"

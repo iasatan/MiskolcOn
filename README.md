@@ -27,7 +27,7 @@ For this local test only, set `workerUrl` in [site/config.js](site/config.js) to
 ## Deploy: Cloudflare Worker
 
 1. Create a free Cloudflare account.
-2. Set `FRONTEND_ORIGIN` in [worker/wrangler.toml](worker/wrangler.toml) to your frontend's **origin**, e.g. `https://alice.github.io`. Do not include `/repository-name/` or a trailing slash. For a custom Pages domain, use that exact origin instead.
+2. `FRONTEND_ORIGIN` in [worker/wrangler.toml](worker/wrangler.toml) is configured as `https://iasatan.github.io` for [the published site](https://iasatan.github.io/MiskolcOn/). The origin must not include `/MiskolcOn/` or a trailing slash. For a custom Pages domain, use that exact origin instead.
 3. Install the declared dependencies and log in:
 
    ```powershell
@@ -47,19 +47,21 @@ Cloudflare's free plan quotas still apply. A large audience can exhaust request 
 
 ## Deploy: GitHub Pages (no workflow)
 
-Publish the **contents of `site`** at the root of a `gh-pages` branch. Do not select an unsupported `site` publishing folder in GitHub settings.
+For the current repository, use **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main → Folder: /(root)** (or select your actual default branch). Commit and push the root `index.html` and `.nojekyll` along with the `site` directory.
 
-If this directory is not already a Git repository, create one, add your GitHub remote and commit the source first. Then, from the repository root:
+The root entry page opens `site/` and preserves selected-date query parameters and fragment links. This prevents GitHub Pages from displaying the README as the homepage. The application is also directly accessible at [https://iasatan.github.io/MiskolcOn/site/](https://iasatan.github.io/MiskolcOn/site/).
+
+Alternatively, to publish only frontend files, publish the **contents of `site`** at the root of a `gh-pages` branch. Do not select an unsupported `site` publishing folder in GitHub settings. From the repository root, after committing the source:
 
 ```powershell
 git subtree push --prefix site origin gh-pages
 ```
 
-In GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: gh-pages → Folder: /(root)**.
+For this alternative, select **Branch: gh-pages → Folder: /(root)** in Pages settings.
 
 The included `.nojekyll` disables Jekyll processing. There is no Actions workflow to create or schedule. Frontend paths are relative, so `https://alice.github.io/repository-name/` works without rewriting. For future releases, commit frontend changes and run the same subtree command. Do not force-push an unrelated branch.
 
-**Deployment is intentionally not preconfigured to someone else's account.** The checked-in Worker URL is empty and the production origin is a placeholder. These two account-specific settings must be supplied before real discovery works on the published site.
+**The frontend origin is configured, but Worker deployment is still required.** The checked-in Worker URL is empty. Deploy the Worker to your Cloudflare account and supply its HTTPS URL before real discovery works on the published site.
 
 ## Source verification and coverage
 
@@ -128,11 +130,11 @@ npm run worker:check
 npm run serve
 ```
 
-With the local frontend running, open `http://127.0.0.1:4173/__tests/browser.html` for the dependency-free browser adapter checks. Tests are outside `site` and are **not** published by the Pages subtree.
+With the local frontend running, open `http://127.0.0.1:4173/__tests/browser.html` for the dependency-free browser adapter checks. Tests are outside `site` and are **not** published by the optional Pages subtree.
 
 Verification completed during implementation:
 
-- 24 Node tests: date/timezone boundaries, recurrence, filtering, conservative deduplication, explicit program days and closures, cancellation, corrupted browser-cache handling, concurrency, Worker request validation, CORS, rate-limit binding failure, streaming limits and redirect refusal.
+- 25 Node tests: Pages entry-point redirects with preserved date/fragment links, date/timezone boundaries, recurrence, filtering, conservative deduplication, explicit program days and closures, cancellation, corrupted browser-cache handling, concurrency, Worker request validation, CORS, rate-limit binding failure, streaming limits and redirect refusal.
 - 7 browser adapter checks: inert parsing, actual source HTML shapes, theatre occurrences, sports locality, cinema time separation, explicit parser failures and cultural-centre date restrictions.
 - All eight adapter interfaces were fetched successfully in the integrated browser; a real-data replay for **2026-12-14** produced **33 distinct published events/screenings**, including three library programs and the Maestro concert. Diósgyőri Advent's four actual dates are preserved instead of falsely counting it on 14 December. Counts are a verification observation, **not a bundled data file or guarantee**.
 - Layout widths 320, 390, 768 and 1280 pixels: no horizontal overflow with the discovered cards. Category, exact keyword, free-price filters and details/ticket dialog verified. A simulated library-source HTTP 503 did not prevent other real events/screenings from rendering; incomplete collection and the failed source were explicit.
